@@ -1,0 +1,90 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIREI WASH</title>
+<style>
+#kw{font-family:system-ui,sans-serif;color:#17324d;background:#f6fbff;line-height:1.6;text-align:left}
+#kw *{box-sizing:border-box}
+#kw section,#kw header,#kw footer{padding:40px 20px;max-width:900px;margin:auto}
+#kw header{padding-top:16px;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#kw a{color:#0b72c9;text-decoration:none}
+#kw h1{font-size:2.2rem;line-height:1.2;margin:8px 0}
+#kw h2{line-height:1.3}
+#kw .btn{display:inline-block;background:#0b72c9;color:#fff;border:0;border-radius:30px;padding:12px 22px;font:inherit;cursor:pointer}
+#kw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#kw .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px #0b72c91a}
+#kw label{display:block;margin-bottom:12px;font-weight:600}
+#kw input,#kw select,#kw textarea{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #c5d8ea;border-radius:10px;font:inherit;background:#fff;color:#17324d}
+#kw footer{border-top:1px solid #c5d8ea}
+</style>
+
+<div id="kw">
+<header><b>✦ KIREI WASH</b><nav><a href="#layanan">Layanan</a> · <a href="#pesan">Pesan</a> · <a href="#tracking">Cek Status</a></nav></header>
+
+<section>
+<small>LAUNDRY CARE, MADE EASY</small>
+<h1>Pakaian bersih, hari lebih <i>berarti.</i></h1>
+<p>Serahkan urusan cucian kepada KIREI WASH. Laundry praktis, wangi, dan rapi dengan pemesanan mudah dari rumah.</p>
+<a class="btn" href="#pesan">Mulai Pesan →</a>
+</section>
+
+<section id="layanan">
+<h2>Perawatan yang pas untuk setiap pakaian</h2>
+<div class="grid">
+<div class="card"><h3>🧺 Cuci &amp; Setrika</h3><p>Dicuci bersih, dikeringkan, lalu disetrika rapi.</p><b>Rp7.000 / kg</b></div>
+<div class="card"><h3>✨ Cuci Kering</h3><p>Praktis untuk pakaian sehari-hari yang bersih dan segar.</p><b>Rp5.000 / kg</b></div>
+<div class="card"><h3>👔 Setrika Saja</h3><p>Baju kusut rapi kembali dengan setrika teliti.</p><b>Rp4.000 / kg</b></div>
+</div>
+</section>
+
+<section id="pesan">
+<h2>Formulir pemesanan</h2>
+<form class="card" id="kwForm">
+<label>Nama lengkap<input name="nama" required></label>
+<label>Nomor WhatsApp<input name="wa" type="tel" required></label>
+<label>Jenis layanan<select name="layanan"><option>Cuci &amp; Setrika — Rp7.000/kg</option><option>Cuci Kering — Rp5.000/kg</option><option>Setrika Saja — Rp4.000/kg</option></select></label>
+<label>Perkiraan berat (kg)<input name="berat" type="number" min="1" step="0.5" required></label>
+<label>Tanggal penjemputan<input name="tanggal" type="date" required></label>
+<label>Metode layanan<select name="metode"><option>Antar-jemput</option><option>Antar sendiri ke toko</option></select></label>
+<label>Pembayaran<select name="bayar"><option>Tunai (COD / Bayar di Toko)</option><option>Transfer Bank (BCA / BRI / Mandiri)</option><option>QRIS / E-Wallet (GoPay / OVO / DANA)</option></select></label>
+<label>Alamat lengkap<textarea name="alamat" rows="3" required></textarea></label>
+<button class="btn" type="submit">Kirim Pesanan via WhatsApp →</button>
+<p id="kwInfo"></p>
+</form>
+</section>
+
+<section id="tracking">
+<h2>Cek status cucian</h2>
+<p>Kirim kode pesanan Anda ke WhatsApp kami untuk menanyakan status.</p>
+<label>Kode pesanan<input id="kwKode" placeholder="KW-123456"></label>
+<button class="btn" type="button" id="kwCek">Tanya Status →</button>
+</section>
+
+<footer>
+<b>✦ KIREI WASH</b><br>Your Clothes, Our Care.<br>
+WhatsApp: <a href="https://wa.me/6287816611098">087816611098</a><br>
+Email: <a href="mailto:hello@kireiwash.id">hello@kireiwash.id</a><br>
+Jam layanan: 08.00–20.00<br>© 2026 KIREI WASH.
+</footer>
+</div>
+
+<script>
+(function(){
+  var WA = "6287816611098";
+  function kirim(teks){ window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(teks); }
+  document.getElementById("kwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = new FormData(e.target);
+    var kode = "KW-" + String(Date.now()).slice(-6);
+    document.getElementById("kwInfo").textContent = "Kode pesanan Anda: " + kode + ". Tekan kirim di WhatsApp untuk menyelesaikan pesanan.";
+    kirim("Halo KIREI WASH, saya mau pesan laundry.\nKode: " + kode +
+      "\nNama: " + d.get("nama") + "\nNo. WA: " + d.get("wa") +
+      "\nLayanan: " + d.get("layanan") + "\nBerat: " + d.get("berat") + " kg" +
+      "\nTanggal jemput: " + d.get("tanggal") + "\nMetode: " + d.get("metode") +
+      "\nPembayaran: " + d.get("bayar") + "\nAlamat: " + d.get("alamat"));
+  });
+  document.getElementById("kwCek").addEventListener("click", function(){
+    var k = document.getElementById("kwKode").value.trim();
+    if (k) kirim("Halo KIREI WASH, saya mau cek status pesanan " + k);
+  });
+})();
+</script>
